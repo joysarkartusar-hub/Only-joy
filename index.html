@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Õnly Jõy — Complete Standalone HTML Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      }
+      .font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      @keyframes ojPop {
+        from {
+          opacity: 0;
+          transform: translateY(4px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .animate-oj-pop {
+        animation: ojPop 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#F3F5F8] dark:bg-[#141517] text-[#1C1E21] dark:text-[#E4E6EB] antialiased">
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#242526]/95 backdrop-blur-md border-b border-[#E4E6EB] dark:border-[#3E4042] shadow-xs">
+      <div class="max-w-[1440px] h-[56px] mx-auto px-3 sm:px-4 flex items-center justify-between gap-3">
+        <!-- Brand + Search -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="switchTab('feed')" class="flex items-center gap-2 shrink-0 cursor-pointer">
+            <svg width="38" height="38" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="oj_grad" x1="6" y1="4" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00B4FF" />
+                  <stop offset="52%" stop-color="#1877F2" />
+                  <stop offset="100%" stop-color="#0B4CC4" />
+                </linearGradient>
+              </defs>
+              <circle cx="22" cy="22" r="20" fill="url(#oj_grad)" />
+              <path d="M15.2 12.6C16.7 10.9 18.6 10.9 20.1 12.2C21.6 13.5 23.5 13.5 25 11.8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="20" cy="24.5" r="7.2" stroke="#fff" stroke-width="3.3" />
+              <path d="M29.8 16.5V27.6C29.8 31.3 27.1 34 23.3 34C21.4 34 19.8 33.3 18.6 32.1" stroke="#fff" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+            <span class="font-display text-xl font-extrabold tracking-tight bg-gradient-to-r from-[#1877F2] via-[#0095FF] to-[#0B57D0] bg-clip-text text-transparent">
+              Õnly Jõy
+            </span>
+          </button>
+
+          <div class="hidden sm:block relative w-52 lg:w-60">
+            <input
+              id="searchInput"
+              type="text"
+              oninput="renderFeed()"
+              placeholder="Search Õnly Jõy..."
+              class="w-full h-10 pl-4 pr-3 rounded-full bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm outline-none placeholder:text-[#65676B]"
+            />
+          </div>
+        </div>
+
+        <!-- Center Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-1 h-full">
+          <button type="button" onclick="switchTab('feed')" data-nav="feed" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-[#1877F2] text-[#1877F2] font-semibold text-sm cursor-pointer">
+            Home
+          </button>
+          <button type="button" onclick="switchTab('friends')" data-nav="friends" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-transparent text-[#65676B] dark:text-[#B0B3B8] font-semibold text-sm cursor-pointer">
+            Friends
+          </button>
+          <button type="button" onclick="switchTab('chat')" data-nav="chat" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-transparent text-[#65676B] dark:text-[#B0B3B8] font-semibold text-sm cursor-pointer">
+            SMS Chat
+          </button>
+          <button type="button" onclick="switchTab('gaming')" data-nav="gaming" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-transparent text-[#65676B] dark:text-[#B0B3B8] font-semibold text-sm cursor-pointer">
+            Games
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            class="h-9 px-3 rounded-full bg-[#E4E6EB] dark:bg-[#3A3B3C] text-xs font-semibold cursor-pointer"
+          >
+            Theme
+          </button>
+          <button
+            type="button"
+            onclick="switchTab('profile')"
+            class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[#E4E6EB]/70 dark:bg-[#3A3B3C] cursor-pointer"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop"
+              alt="Joy Sarkar"
+              class="w-7 h-7 rounded-full object-cover"
+            />
+            <span class="text-xs font-bold hidden sm:inline">Joy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Strip -->
+      <nav class="md:hidden h-[44px] border-t border-[#E4E6EB] dark:border-[#3E4042] grid grid-cols-4 text-xs font-semibold">
+        <button type="button" onclick="switchTab('feed')" class="text-[#1877F2]">Home</button>
+        <button type="button" onclick="switchTab('friends')">Friends</button>
+        <button type="button" onclick="switchTab('chat')">SMS</button>
+        <button type="button" onclick="switchTab('gaming')">Games</button>
+      </nav>
+    </header>
+
+    <!-- Main 3-Column Feed Workspace -->
+    <main id="tab-feed" class="tab-panel max-w-[1440px] mx-auto px-2 sm:px-4 pt-4 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left Sidebar -->
+      <aside class="hidden lg:flex lg:flex-col lg:col-span-3 space-y-1.5 sticky top-[72px] self-start">
+        <button type="button" onclick="switchTab('profile')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-left cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop" alt="Joy Sarkar" class="w-9 h-9 rounded-full object-cover" />
+          <span class="text-sm font-semibold">Joy Sarkar</span>
+        </button>
+        <button type="button" onclick="switchTab('friends')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-sm font-medium cursor-pointer">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#00B2FF] to-[#1877F2] text-white flex items-center justify-center font-bold">F</span>
+          <span>Friends (585)</span>
+        </button>
+        <button type="button" onclick="switchTab('chat')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-sm font-medium cursor-pointer">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#00B2FF] to-[#006AFF] text-white flex items-center justify-center font-bold">M</span>
+          <span>SMS · Live Chat</span>
+        </button>
+        <button type="button" onclick="switchTab('gaming')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-sm font-medium cursor-pointer">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white flex items-center justify-center font-bold">G</span>
+          <span>Play Games</span>
+        </button>
+      </aside>
+
+      <!-- Center Feed Stream -->
+      <section class="lg:col-span-6 space-y-4">
+        <!-- Post Composer -->
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4 shadow-xs space-y-3">
+          <div class="flex items-center gap-2.5">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop" alt="Joy Sarkar" class="w-10 h-10 rounded-full object-cover shrink-0" />
+            <input
+              id="composerText"
+              type="text"
+              placeholder="What's on your mind, Joy? (Use @friend to tag)"
+              class="flex-1 h-10 px-4 rounded-full bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm outline-none"
+            />
+            <button
+              type="button"
+              onclick="publishPost()"
+              class="h-10 px-4 rounded-full bg-[#1877F2] hover:bg-[#166FE5] text-white text-xs font-bold cursor-pointer shrink-0"
+            >
+              Post
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#E4E6EB] dark:border-[#3E4042] text-xs font-semibold text-[#65676B] dark:text-[#B0B3B8]">
+            <span>Photo / Video</span>
+            <span>Tag @Friends</span>
+            <span>Feeling / Activity</span>
+          </div>
+        </div>
+
+        <!-- Stories Bar -->
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <div class="w-28 h-44 rounded-2xl bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] overflow-hidden shrink-0 flex flex-col">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=240&h=240&fit=crop" alt="Create story" class="h-32 w-full object-cover" />
+            <div class="flex-1 flex items-center justify-center text-xs font-bold text-[#1877F2]">+ Create Story</div>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_taniya/260/420" alt="Taniya story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Taniya Bebi</span>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_farhan/260/420" alt="Farhan story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Farhan Ahmed</span>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_nafisa/260/420" alt="Nafisa story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Nafisa Rahman</span>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_shuvo/260/420" alt="Shuvo story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Shuvo Hasan</span>
+          </div>
+        </div>
+
+        <!-- Feed Filter Bar + Live Refresh -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042]">
+            <button type="button" class="h-8 px-3 rounded-lg bg-[#1877F2] text-white text-xs font-semibold">For You</button>
+            <button type="button" class="h-8 px-3 rounded-lg text-xs font-semibold text-[#65676B] dark:text-[#B0B3B8]">Friends</button>
+            <button type="button" class="h-8 px-3 rounded-lg text-xs font-semibold text-[#65676B] dark:text-[#B0B3B8]">Reels</button>
+          </div>
+          <button
+            type="button"
+            onclick="refreshLivePosts()"
+            class="h-9 px-3.5 rounded-xl bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] hover:border-[#1877F2] text-xs font-semibold text-[#1877F2] cursor-pointer"
+          >
+            Live Refresh
+          </button>
+        </div>
+
+        <!-- Dynamic Live Feed Container -->
+        <div id="feedList" class="space-y-4"></div>
+      </section>
+
+      <!-- Right Sidebar: Contacts -->
+      <aside class="hidden xl:block xl:col-span-3 sticky top-[72px] self-start">
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#65676B] dark:text-[#B0B3B8]">Active Contacts</h3>
+            <span class="text-xs font-semibold text-emerald-600">Online</span>
+          </div>
+          <div class="space-y-1.5 text-sm">
+            <div onclick="switchTab('chat')" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer">
+              <span class="relative"><img src="https://picsum.photos/seed/u_taniya/80/80" class="w-8 h-8 rounded-full object-cover" /><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span></span>
+              <span class="font-medium">Taniya Bebi</span>
+            </div>
+            <div onclick="switchTab('chat')" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer">
+              <span class="relative"><img src="https://picsum.photos/seed/u_priti/80/80" class="w-8 h-8 rounded-full object-cover" /><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span></span>
+              <span class="font-medium">Priti Rani Sutradhar</span>
+            </div>
+            <div onclick="switchTab('chat')" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer">
+              <span class="relative"><img src="https://picsum.photos/seed/u_trijoy/80/80" class="w-8 h-8 rounded-full object-cover" /><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span></span>
+              <span class="font-medium">Trijoy Kumar</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Friends Split-Pane Tab -->
+    <section id="tab-friends" class="tab-panel hidden min-h-[calc(100vh-56px)] grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-4 lg:col-span-3 bg-white dark:bg-[#242526] border-r border-[#E4E6EB] dark:border-[#3E4042] p-4 space-y-4">
+        <div>
+          <h2 class="text-xl font-extrabold">Friend requests</h2>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8]">29 Friend requests</p>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/seed/req_taniya/120/120" class="w-14 h-14 rounded-full object-cover shrink-0" />
+            <div class="flex-1 space-y-2">
+              <div class="flex justify-between text-sm"><span class="font-semibold">Taniya Bebi</span><span class="text-xs text-[#65676B]">2y</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="h-8 rounded-lg bg-[#1877F2] text-white text-xs font-semibold">Confirm</button>
+                <button type="button" class="h-8 rounded-lg bg-[#E4E6EB] dark:bg-[#3A3B3C] text-xs font-semibold">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/seed/req_sumon/120/120" class="w-14 h-14 rounded-full object-cover shrink-0" />
+            <div class="flex-1 space-y-2">
+              <div class="flex justify-between text-sm"><span class="font-semibold">Sri Sumon Sorkar</span><span class="text-xs text-[#65676B]">2y</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="h-8 rounded-lg bg-[#1877F2] text-white text-xs font-semibold">Confirm</button>
+                <button type="button" class="h-8 rounded-lg bg-[#E4E6EB] dark:bg-[#3A3B3C] text-xs font-semibold">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-8 lg:col-span-9 flex items-center justify-center p-10 text-center text-[#65676B] dark:text-[#B0B3B8]">
+        <div class="space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-full bg-[#E4E6EB] dark:bg-[#3A3B3C] flex items-center justify-center text-2xl">👥</div>
+          <p class="font-semibold text-base">Select people's names to preview their profile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat Tab -->
+    <section id="tab-chat" class="tab-panel hidden max-w-4xl mx-auto p-4">
+      <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#E4E6EB] dark:border-[#3E4042] pb-3">
+          <h2 class="text-lg font-bold">Õnly Jõy Live SMS Chat</h2>
+          <span class="text-xs text-emerald-600 font-semibold">Real-time Online</span>
+        </div>
+        <div id="chatMessages" class="space-y-2.5 max-h-80 overflow-y-auto">
+          <div class="flex justify-start"><div class="px-3.5 py-2 rounded-2xl bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm">হ্যালো জয়! কেমন আছো?</div></div>
+          <div class="flex justify-end"><div class="px-3.5 py-2 rounded-2xl bg-[#1877F2] text-white text-sm">একদম দারুণ! Õnly Jõy এখন লাইভ চলছে।</div></div>
+        </div>
+        <div class="flex gap-2">
+          <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 h-10 px-4 rounded-full bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm outline-none" />
+          <button type="button" onclick="sendChat()" class="h-10 px-5 rounded-full bg-[#1877F2] text-white text-sm font-semibold cursor-pointer">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gaming Zone Tab -->
+    <section id="tab-gaming" class="tab-panel hidden max-w-5xl mx-auto p-4 space-y-4">
+      <div class="bg-gradient-to-r from-[#1877F2] to-[#0B57D0] text-white rounded-2xl p-6">
+        <h2 class="text-2xl font-extrabold">Õnly Jõy Gaming Arcade</h2>
+        <p class="text-sm text-white/85 mt-1">Play interactive portfolio & multiplayer browser games directly.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="https://joysarkartusar-hub.github.io/Potfolio7/" target="_blank" rel="noreferrer" class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4 hover:border-[#1877F2] transition block">
+          <p class="font-bold text-base">Joy Sarkar Portfolio Arcade</p>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8] mt-1">Open full collection of custom web games.</p>
+        </a>
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4">
+          <p class="font-bold text-base">Ludo Hero</p>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8] mt-1">Classic multiplayer board game.</p>
+        </div>
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4">
+          <p class="font-bold text-base">8 Ball Pool</p>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8] mt-1">Billiards challenge with friends.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Tab -->
+    <section id="tab-profile" class="tab-panel hidden max-w-4xl mx-auto p-4">
+      <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl overflow-hidden">
+        <div class="h-44 bg-gradient-to-r from-[#00B4FF] via-[#1877F2] to-[#0B4CC4]"></div>
+        <div class="px-6 pb-6 -mt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex items-end gap-4">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=240&h=240&fit=crop" alt="Joy Sarkar" class="w-28 h-28 rounded-full object-cover ring-4 ring-white dark:ring-[#242526]" />
+            <div>
+              <h2 class="text-2xl font-extrabold">Joy Sarkar</h2>
+              <p class="text-sm text-[#65676B] dark:text-[#B0B3B8]">@joy_sarkar · 585 friends · Dhaka</p>
+            </div>
+          </div>
+          <button type="button" onclick="switchTab('feed')" class="h-10 px-4 rounded-xl bg-[#1877F2] text-white text-sm font-semibold cursor-pointer">Back to Feed</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const samplePosts = [
+        {
+          id: 1,
+          author: 'Farhan Ahmed',
+          handle: 'farhan_bd',
+          avatar: 'https://picsum.photos/seed/u_farhan/100/100',
+          time: 'Just now',
+          text: 'কক্সবাজারের মেরিন ড্রাইভে সকালবেলায় সমুদ্রের গর্জন আর খোলা আকাশ! ভ্রমণ মানেই নতুন করে বাঁচার অনুপ্রেরণা 🌊🌴 #TravelBD',
+          image: 'https://picsum.photos/seed/coxs_bazar_marine_drive_01/960/620',
+          likes: 42,
+          liked: false,
+        },
+        {
+          id: 2,
+          author: 'Taniya Bebi',
+          handle: 'taniya_b',
+          avatar: 'https://picsum.photos/seed/u_taniya/100/100',
+          time: '12m ago',
+          text: 'বর্ষার বিকেলে বারান্দায় বসে বই পড়া আর গরম চা — এর চেয়ে প্রশান্তির কিছু নেই 📖🌧️ #RainyVibes',
+          image: 'https://picsum.photos/seed/rainy_window_book_tea_09/960/620',
+          likes: 68,
+          liked: true,
+        },
+        {
+          id: 3,
+          author: 'Shuvo Hasan',
+          handle: 'shuvo_dev',
+          avatar: 'https://picsum.photos/seed/u_shuvo/100/100',
+          time: '35m ago',
+          text: 'রাত ১১টা মানেই বন্ধুদের সাথে Ludo Hero আর 8 Ball Pool ব্যাটল! @joy_sarkar কে কে আজকে খেলবে? 🎱🎲 #GamingNight',
+          bg: 'linear-gradient(135deg, #1877F2 0%, #0D47A1 100%)',
+          likes: 29,
+          liked: false,
+        },
+      ];
+
+      let liveSeq = 100;
+
+      function switchTab(name) {
+        document.querySelectorAll('.tab-panel').forEach((el) => {
+          el.classList.add('hidden');
+          el.classList.remove('grid');
+        });
+        const target = document.getElementById('tab-' + name);
+        if (target) {
+          target.classList.remove('hidden');
+          if (name === 'feed' || name === 'friends') target.classList.add('grid');
+        }
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-nav') === name;
+          btn.classList.toggle('border-[#1877F2]', active);
+          btn.classList.toggle('text-[#1877F2]', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-[#65676B]', !active);
+        });
+      }
+
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+      }
+
+      function toggleLike(id) {
+        const p = samplePosts.find((item) => item.id === id);
+        if (!p) return;
+        p.liked = !p.liked;
+        p.likes += p.liked ? 1 : -1;
+        renderFeed();
+      }
+
+      function publishPost() {
+        const input = document.getElementById('composerText');
+        const text = (input.value || '').trim();
+        if (!text) return;
+        samplePosts.unshift({
+          id: ++liveSeq,
+          author: 'Joy Sarkar',
+          handle: 'joy_sarkar',
+          avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop',
+          time: 'Just now',
+          text,
+          likes: 1,
+          liked: true,
+        });
+        input.value = '';
+        renderFeed();
+      }
+
+      function refreshLivePosts() {
+        liveSeq++;
+        samplePosts.unshift({
+          id: liveSeq,
+          author: 'Nafisa Rahman',
+          handle: 'nafisa_r',
+          avatar: 'https://picsum.photos/seed/u_nafisa_' + liveSeq + '/100/100',
+          time: 'Live now',
+          text: 'শহরের ব্যস্ততার মাঝে এক কাপ কফি আর সুন্দর বিকেল ☕✨ সবাইকে শুভেচ্ছা! #LiveFeed',
+          image: 'https://picsum.photos/seed/oj_live_' + liveSeq + '/960/620',
+          likes: Math.floor(Math.random() * 40) + 5,
+          liked: false,
+        });
+        renderFeed();
+      }
+
+      function sendChat() {
+        const input = document.getElementById('chatInput');
+        const text = (input.value || '').trim();
+        if (!text) return;
+        const box = document.getElementById('chatMessages');
+        const row = document.createElement('div');
+        row.className = 'flex justify-end';
+        row.innerHTML = `<div class="px-3.5 py-2 rounded-2xl bg-[#1877F2] text-white text-sm"></div>`;
+        row.firstChild.textContent = text;
+        box.appendChild(row);
+        input.value = '';
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function renderFeed() {
+        const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+        const container = document.getElementById('feedList');
+        const filtered = samplePosts.filter(
+          (p) => !q || p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q),
+        );
+        container.innerHTML = filtered
+          .map(
+            (p) => `
+          <article class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl overflow-hidden shadow-xs animate-oj-pop">
+            <div class="p-4 flex items-center gap-3">
+              <img src="${p.avatar}" alt="${p.author}" class="w-10 h-10 rounded-full object-cover" />
+              <div>
+                <p class="text-sm font-bold">${p.author}</p>
+                <p class="text-xs text-[#65676B] dark:text-[#B0B3B8]">${p.time} · Public</p>
+              </div>
+            </div>
+            ${
+              p.bg
+                ? `<div style="background:${p.bg}" class="px-6 py-12 text-center text-white text-lg font-bold">${p.text}</div>`
+                : `<p class="px-4 pb-3 text-[15px] leading-relaxed">${p.text}</p>`
+            }
+            ${p.image ? `<img src="${p.image}" alt="" class="w-full max-h-[440px] object-cover" />` : ''}
+            <div class="px-4 py-2.5 border-t border-[#E4E6EB] dark:border-[#3E4042] flex items-center justify-between text-xs font-semibold">
+              <button type="button" onclick="toggleLike(${p.id})" class="px-3 py-1.5 rounded-lg hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer ${p.liked ? 'text-[#1877F2]' : 'text-[#65676B] dark:text-[#B0B3B8]'}">
+                👍 Like (${p.likes})
+              </button>
+              <span class="text-[#65676B] dark:text-[#B0B3B8]">💬 Comment</span>
+              <span class="text-[#65676B] dark:text-[#B0B3B8]">↗ Share</span>
+            </div>
+          </article>
+        `,
+          )
+          .join('');
+      }
+
+      renderFeed();
+    </script>
+  </body>
+</html><!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Õnly Jõy — Complete Standalone HTML Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      }
+      .font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      @keyframes ojPop {
+        from {
+          opacity: 0;
+          transform: translateY(4px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .animate-oj-pop {
+        animation: ojPop 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#F3F5F8] dark:bg-[#141517] text-[#1C1E21] dark:text-[#E4E6EB] antialiased">
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#242526]/95 backdrop-blur-md border-b border-[#E4E6EB] dark:border-[#3E4042] shadow-xs">
+      <div class="max-w-[1440px] h-[56px] mx-auto px-3 sm:px-4 flex items-center justify-between gap-3">
+        <!-- Brand + Search -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="switchTab('feed')" class="flex items-center gap-2 shrink-0 cursor-pointer">
+            <svg width="38" height="38" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="oj_grad" x1="6" y1="4" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00B4FF" />
+                  <stop offset="52%" stop-color="#1877F2" />
+                  <stop offset="100%" stop-color="#0B4CC4" />
+                </linearGradient>
+              </defs>
+              <circle cx="22" cy="22" r="20" fill="url(#oj_grad)" />
+              <path d="M15.2 12.6C16.7 10.9 18.6 10.9 20.1 12.2C21.6 13.5 23.5 13.5 25 11.8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="20" cy="24.5" r="7.2" stroke="#fff" stroke-width="3.3" />
+              <path d="M29.8 16.5V27.6C29.8 31.3 27.1 34 23.3 34C21.4 34 19.8 33.3 18.6 32.1" stroke="#fff" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+            <span class="font-display text-xl font-extrabold tracking-tight bg-gradient-to-r from-[#1877F2] via-[#0095FF] to-[#0B57D0] bg-clip-text text-transparent">
+              Õnly Jõy
+            </span>
+          </button>
+
+          <div class="hidden sm:block relative w-52 lg:w-60">
+            <input
+              id="searchInput"
+              type="text"
+              oninput="renderFeed()"
+              placeholder="Search Õnly Jõy..."
+              class="w-full h-10 pl-4 pr-3 rounded-full bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm outline-none placeholder:text-[#65676B]"
+            />
+          </div>
+        </div>
+
+        <!-- Center Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-1 h-full">
+          <button type="button" onclick="switchTab('feed')" data-nav="feed" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-[#1877F2] text-[#1877F2] font-semibold text-sm cursor-pointer">
+            Home
+          </button>
+          <button type="button" onclick="switchTab('friends')" data-nav="friends" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-transparent text-[#65676B] dark:text-[#B0B3B8] font-semibold text-sm cursor-pointer">
+            Friends
+          </button>
+          <button type="button" onclick="switchTab('chat')" data-nav="chat" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-transparent text-[#65676B] dark:text-[#B0B3B8] font-semibold text-sm cursor-pointer">
+            SMS Chat
+          </button>
+          <button type="button" onclick="switchTab('gaming')" data-nav="gaming" class="nav-btn h-full w-20 lg:w-24 flex items-center justify-center border-b-[3px] border-transparent text-[#65676B] dark:text-[#B0B3B8] font-semibold text-sm cursor-pointer">
+            Games
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            class="h-9 px-3 rounded-full bg-[#E4E6EB] dark:bg-[#3A3B3C] text-xs font-semibold cursor-pointer"
+          >
+            Theme
+          </button>
+          <button
+            type="button"
+            onclick="switchTab('profile')"
+            class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[#E4E6EB]/70 dark:bg-[#3A3B3C] cursor-pointer"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop"
+              alt="Joy Sarkar"
+              class="w-7 h-7 rounded-full object-cover"
+            />
+            <span class="text-xs font-bold hidden sm:inline">Joy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Strip -->
+      <nav class="md:hidden h-[44px] border-t border-[#E4E6EB] dark:border-[#3E4042] grid grid-cols-4 text-xs font-semibold">
+        <button type="button" onclick="switchTab('feed')" class="text-[#1877F2]">Home</button>
+        <button type="button" onclick="switchTab('friends')">Friends</button>
+        <button type="button" onclick="switchTab('chat')">SMS</button>
+        <button type="button" onclick="switchTab('gaming')">Games</button>
+      </nav>
+    </header>
+
+    <!-- Main 3-Column Feed Workspace -->
+    <main id="tab-feed" class="tab-panel max-w-[1440px] mx-auto px-2 sm:px-4 pt-4 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left Sidebar -->
+      <aside class="hidden lg:flex lg:flex-col lg:col-span-3 space-y-1.5 sticky top-[72px] self-start">
+        <button type="button" onclick="switchTab('profile')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-left cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop" alt="Joy Sarkar" class="w-9 h-9 rounded-full object-cover" />
+          <span class="text-sm font-semibold">Joy Sarkar</span>
+        </button>
+        <button type="button" onclick="switchTab('friends')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-sm font-medium cursor-pointer">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#00B2FF] to-[#1877F2] text-white flex items-center justify-center font-bold">F</span>
+          <span>Friends (585)</span>
+        </button>
+        <button type="button" onclick="switchTab('chat')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-sm font-medium cursor-pointer">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#00B2FF] to-[#006AFF] text-white flex items-center justify-center font-bold">M</span>
+          <span>SMS · Live Chat</span>
+        </button>
+        <button type="button" onclick="switchTab('gaming')" class="w-full px-3 py-2 rounded-xl hover:bg-[#E4E6EB]/70 dark:hover:bg-[#3A3B3C] flex items-center gap-3 text-sm font-medium cursor-pointer">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white flex items-center justify-center font-bold">G</span>
+          <span>Play Games</span>
+        </button>
+      </aside>
+
+      <!-- Center Feed Stream -->
+      <section class="lg:col-span-6 space-y-4">
+        <!-- Post Composer -->
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4 shadow-xs space-y-3">
+          <div class="flex items-center gap-2.5">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop" alt="Joy Sarkar" class="w-10 h-10 rounded-full object-cover shrink-0" />
+            <input
+              id="composerText"
+              type="text"
+              placeholder="What's on your mind, Joy? (Use @friend to tag)"
+              class="flex-1 h-10 px-4 rounded-full bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm outline-none"
+            />
+            <button
+              type="button"
+              onclick="publishPost()"
+              class="h-10 px-4 rounded-full bg-[#1877F2] hover:bg-[#166FE5] text-white text-xs font-bold cursor-pointer shrink-0"
+            >
+              Post
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#E4E6EB] dark:border-[#3E4042] text-xs font-semibold text-[#65676B] dark:text-[#B0B3B8]">
+            <span>Photo / Video</span>
+            <span>Tag @Friends</span>
+            <span>Feeling / Activity</span>
+          </div>
+        </div>
+
+        <!-- Stories Bar -->
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <div class="w-28 h-44 rounded-2xl bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] overflow-hidden shrink-0 flex flex-col">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=240&h=240&fit=crop" alt="Create story" class="h-32 w-full object-cover" />
+            <div class="flex-1 flex items-center justify-center text-xs font-bold text-[#1877F2]">+ Create Story</div>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_taniya/260/420" alt="Taniya story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Taniya Bebi</span>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_farhan/260/420" alt="Farhan story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Farhan Ahmed</span>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_nafisa/260/420" alt="Nafisa story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Nafisa Rahman</span>
+          </div>
+          <div class="relative w-28 h-44 rounded-2xl overflow-hidden shrink-0 shadow-xs">
+            <img src="https://picsum.photos/seed/story_shuvo/260/420" alt="Shuvo story" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+            <span class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate">Shuvo Hasan</span>
+          </div>
+        </div>
+
+        <!-- Feed Filter Bar + Live Refresh -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042]">
+            <button type="button" class="h-8 px-3 rounded-lg bg-[#1877F2] text-white text-xs font-semibold">For You</button>
+            <button type="button" class="h-8 px-3 rounded-lg text-xs font-semibold text-[#65676B] dark:text-[#B0B3B8]">Friends</button>
+            <button type="button" class="h-8 px-3 rounded-lg text-xs font-semibold text-[#65676B] dark:text-[#B0B3B8]">Reels</button>
+          </div>
+          <button
+            type="button"
+            onclick="refreshLivePosts()"
+            class="h-9 px-3.5 rounded-xl bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] hover:border-[#1877F2] text-xs font-semibold text-[#1877F2] cursor-pointer"
+          >
+            Live Refresh
+          </button>
+        </div>
+
+        <!-- Dynamic Live Feed Container -->
+        <div id="feedList" class="space-y-4"></div>
+      </section>
+
+      <!-- Right Sidebar: Contacts -->
+      <aside class="hidden xl:block xl:col-span-3 sticky top-[72px] self-start">
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#65676B] dark:text-[#B0B3B8]">Active Contacts</h3>
+            <span class="text-xs font-semibold text-emerald-600">Online</span>
+          </div>
+          <div class="space-y-1.5 text-sm">
+            <div onclick="switchTab('chat')" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer">
+              <span class="relative"><img src="https://picsum.photos/seed/u_taniya/80/80" class="w-8 h-8 rounded-full object-cover" /><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span></span>
+              <span class="font-medium">Taniya Bebi</span>
+            </div>
+            <div onclick="switchTab('chat')" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer">
+              <span class="relative"><img src="https://picsum.photos/seed/u_priti/80/80" class="w-8 h-8 rounded-full object-cover" /><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span></span>
+              <span class="font-medium">Priti Rani Sutradhar</span>
+            </div>
+            <div onclick="switchTab('chat')" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer">
+              <span class="relative"><img src="https://picsum.photos/seed/u_trijoy/80/80" class="w-8 h-8 rounded-full object-cover" /><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span></span>
+              <span class="font-medium">Trijoy Kumar</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Friends Split-Pane Tab -->
+    <section id="tab-friends" class="tab-panel hidden min-h-[calc(100vh-56px)] grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-4 lg:col-span-3 bg-white dark:bg-[#242526] border-r border-[#E4E6EB] dark:border-[#3E4042] p-4 space-y-4">
+        <div>
+          <h2 class="text-xl font-extrabold">Friend requests</h2>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8]">29 Friend requests</p>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/seed/req_taniya/120/120" class="w-14 h-14 rounded-full object-cover shrink-0" />
+            <div class="flex-1 space-y-2">
+              <div class="flex justify-between text-sm"><span class="font-semibold">Taniya Bebi</span><span class="text-xs text-[#65676B]">2y</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="h-8 rounded-lg bg-[#1877F2] text-white text-xs font-semibold">Confirm</button>
+                <button type="button" class="h-8 rounded-lg bg-[#E4E6EB] dark:bg-[#3A3B3C] text-xs font-semibold">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/seed/req_sumon/120/120" class="w-14 h-14 rounded-full object-cover shrink-0" />
+            <div class="flex-1 space-y-2">
+              <div class="flex justify-between text-sm"><span class="font-semibold">Sri Sumon Sorkar</span><span class="text-xs text-[#65676B]">2y</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="h-8 rounded-lg bg-[#1877F2] text-white text-xs font-semibold">Confirm</button>
+                <button type="button" class="h-8 rounded-lg bg-[#E4E6EB] dark:bg-[#3A3B3C] text-xs font-semibold">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-8 lg:col-span-9 flex items-center justify-center p-10 text-center text-[#65676B] dark:text-[#B0B3B8]">
+        <div class="space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-full bg-[#E4E6EB] dark:bg-[#3A3B3C] flex items-center justify-center text-2xl">👥</div>
+          <p class="font-semibold text-base">Select people's names to preview their profile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat Tab -->
+    <section id="tab-chat" class="tab-panel hidden max-w-4xl mx-auto p-4">
+      <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#E4E6EB] dark:border-[#3E4042] pb-3">
+          <h2 class="text-lg font-bold">Õnly Jõy Live SMS Chat</h2>
+          <span class="text-xs text-emerald-600 font-semibold">Real-time Online</span>
+        </div>
+        <div id="chatMessages" class="space-y-2.5 max-h-80 overflow-y-auto">
+          <div class="flex justify-start"><div class="px-3.5 py-2 rounded-2xl bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm">হ্যালো জয়! কেমন আছো?</div></div>
+          <div class="flex justify-end"><div class="px-3.5 py-2 rounded-2xl bg-[#1877F2] text-white text-sm">একদম দারুণ! Õnly Jõy এখন লাইভ চলছে।</div></div>
+        </div>
+        <div class="flex gap-2">
+          <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 h-10 px-4 rounded-full bg-[#F0F2F5] dark:bg-[#3A3B3C] text-sm outline-none" />
+          <button type="button" onclick="sendChat()" class="h-10 px-5 rounded-full bg-[#1877F2] text-white text-sm font-semibold cursor-pointer">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gaming Zone Tab -->
+    <section id="tab-gaming" class="tab-panel hidden max-w-5xl mx-auto p-4 space-y-4">
+      <div class="bg-gradient-to-r from-[#1877F2] to-[#0B57D0] text-white rounded-2xl p-6">
+        <h2 class="text-2xl font-extrabold">Õnly Jõy Gaming Arcade</h2>
+        <p class="text-sm text-white/85 mt-1">Play interactive portfolio & multiplayer browser games directly.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="https://joysarkartusar-hub.github.io/Potfolio7/" target="_blank" rel="noreferrer" class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4 hover:border-[#1877F2] transition block">
+          <p class="font-bold text-base">Joy Sarkar Portfolio Arcade</p>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8] mt-1">Open full collection of custom web games.</p>
+        </a>
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4">
+          <p class="font-bold text-base">Ludo Hero</p>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8] mt-1">Classic multiplayer board game.</p>
+        </div>
+        <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl p-4">
+          <p class="font-bold text-base">8 Ball Pool</p>
+          <p class="text-xs text-[#65676B] dark:text-[#B0B3B8] mt-1">Billiards challenge with friends.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Tab -->
+    <section id="tab-profile" class="tab-panel hidden max-w-4xl mx-auto p-4">
+      <div class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl overflow-hidden">
+        <div class="h-44 bg-gradient-to-r from-[#00B4FF] via-[#1877F2] to-[#0B4CC4]"></div>
+        <div class="px-6 pb-6 -mt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex items-end gap-4">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=240&h=240&fit=crop" alt="Joy Sarkar" class="w-28 h-28 rounded-full object-cover ring-4 ring-white dark:ring-[#242526]" />
+            <div>
+              <h2 class="text-2xl font-extrabold">Joy Sarkar</h2>
+              <p class="text-sm text-[#65676B] dark:text-[#B0B3B8]">@joy_sarkar · 585 friends · Dhaka</p>
+            </div>
+          </div>
+          <button type="button" onclick="switchTab('feed')" class="h-10 px-4 rounded-xl bg-[#1877F2] text-white text-sm font-semibold cursor-pointer">Back to Feed</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const samplePosts = [
+        {
+          id: 1,
+          author: 'Farhan Ahmed',
+          handle: 'farhan_bd',
+          avatar: 'https://picsum.photos/seed/u_farhan/100/100',
+          time: 'Just now',
+          text: 'কক্সবাজারের মেরিন ড্রাইভে সকালবেলায় সমুদ্রের গর্জন আর খোলা আকাশ! ভ্রমণ মানেই নতুন করে বাঁচার অনুপ্রেরণা 🌊🌴 #TravelBD',
+          image: 'https://picsum.photos/seed/coxs_bazar_marine_drive_01/960/620',
+          likes: 42,
+          liked: false,
+        },
+        {
+          id: 2,
+          author: 'Taniya Bebi',
+          handle: 'taniya_b',
+          avatar: 'https://picsum.photos/seed/u_taniya/100/100',
+          time: '12m ago',
+          text: 'বর্ষার বিকেলে বারান্দায় বসে বই পড়া আর গরম চা — এর চেয়ে প্রশান্তির কিছু নেই 📖🌧️ #RainyVibes',
+          image: 'https://picsum.photos/seed/rainy_window_book_tea_09/960/620',
+          likes: 68,
+          liked: true,
+        },
+        {
+          id: 3,
+          author: 'Shuvo Hasan',
+          handle: 'shuvo_dev',
+          avatar: 'https://picsum.photos/seed/u_shuvo/100/100',
+          time: '35m ago',
+          text: 'রাত ১১টা মানেই বন্ধুদের সাথে Ludo Hero আর 8 Ball Pool ব্যাটল! @joy_sarkar কে কে আজকে খেলবে? 🎱🎲 #GamingNight',
+          bg: 'linear-gradient(135deg, #1877F2 0%, #0D47A1 100%)',
+          likes: 29,
+          liked: false,
+        },
+      ];
+
+      let liveSeq = 100;
+
+      function switchTab(name) {
+        document.querySelectorAll('.tab-panel').forEach((el) => {
+          el.classList.add('hidden');
+          el.classList.remove('grid');
+        });
+        const target = document.getElementById('tab-' + name);
+        if (target) {
+          target.classList.remove('hidden');
+          if (name === 'feed' || name === 'friends') target.classList.add('grid');
+        }
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-nav') === name;
+          btn.classList.toggle('border-[#1877F2]', active);
+          btn.classList.toggle('text-[#1877F2]', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-[#65676B]', !active);
+        });
+      }
+
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+      }
+
+      function toggleLike(id) {
+        const p = samplePosts.find((item) => item.id === id);
+        if (!p) return;
+        p.liked = !p.liked;
+        p.likes += p.liked ? 1 : -1;
+        renderFeed();
+      }
+
+      function publishPost() {
+        const input = document.getElementById('composerText');
+        const text = (input.value || '').trim();
+        if (!text) return;
+        samplePosts.unshift({
+          id: ++liveSeq,
+          author: 'Joy Sarkar',
+          handle: 'joy_sarkar',
+          avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop',
+          time: 'Just now',
+          text,
+          likes: 1,
+          liked: true,
+        });
+        input.value = '';
+        renderFeed();
+      }
+
+      function refreshLivePosts() {
+        liveSeq++;
+        samplePosts.unshift({
+          id: liveSeq,
+          author: 'Nafisa Rahman',
+          handle: 'nafisa_r',
+          avatar: 'https://picsum.photos/seed/u_nafisa_' + liveSeq + '/100/100',
+          time: 'Live now',
+          text: 'শহরের ব্যস্ততার মাঝে এক কাপ কফি আর সুন্দর বিকেল ☕✨ সবাইকে শুভেচ্ছা! #LiveFeed',
+          image: 'https://picsum.photos/seed/oj_live_' + liveSeq + '/960/620',
+          likes: Math.floor(Math.random() * 40) + 5,
+          liked: false,
+        });
+        renderFeed();
+      }
+
+      function sendChat() {
+        const input = document.getElementById('chatInput');
+        const text = (input.value || '').trim();
+        if (!text) return;
+        const box = document.getElementById('chatMessages');
+        const row = document.createElement('div');
+        row.className = 'flex justify-end';
+        row.innerHTML = `<div class="px-3.5 py-2 rounded-2xl bg-[#1877F2] text-white text-sm"></div>`;
+        row.firstChild.textContent = text;
+        box.appendChild(row);
+        input.value = '';
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function renderFeed() {
+        const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+        const container = document.getElementById('feedList');
+        const filtered = samplePosts.filter(
+          (p) => !q || p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q),
+        );
+        container.innerHTML = filtered
+          .map(
+            (p) => `
+          <article class="bg-white dark:bg-[#242526] border border-[#E4E6EB] dark:border-[#3E4042] rounded-2xl overflow-hidden shadow-xs animate-oj-pop">
+            <div class="p-4 flex items-center gap-3">
+              <img src="${p.avatar}" alt="${p.author}" class="w-10 h-10 rounded-full object-cover" />
+              <div>
+                <p class="text-sm font-bold">${p.author}</p>
+                <p class="text-xs text-[#65676B] dark:text-[#B0B3B8]">${p.time} · Public</p>
+              </div>
+            </div>
+            ${
+              p.bg
+                ? `<div style="background:${p.bg}" class="px-6 py-12 text-center text-white text-lg font-bold">${p.text}</div>`
+                : `<p class="px-4 pb-3 text-[15px] leading-relaxed">${p.text}</p>`
+            }
+            ${p.image ? `<img src="${p.image}" alt="" class="w-full max-h-[440px] object-cover" />` : ''}
+            <div class="px-4 py-2.5 border-t border-[#E4E6EB] dark:border-[#3E4042] flex items-center justify-between text-xs font-semibold">
+              <button type="button" onclick="toggleLike(${p.id})" class="px-3 py-1.5 rounded-lg hover:bg-[#F0F2F5] dark:hover:bg-[#3A3B3C] cursor-pointer ${p.liked ? 'text-[#1877F2]' : 'text-[#65676B] dark:text-[#B0B3B8]'}">
+                👍 Like (${p.likes})
+              </button>
+              <span class="text-[#65676B] dark:text-[#B0B3B8]">💬 Comment</span>
+              <span class="text-[#65676B] dark:text-[#B0B3B8]">↗ Share</span>
+            </div>
+          </article>
+        `,
+          )
+          .join('');
+      }
+
+      renderFeed();
+    </script>
+  </body>
+</html>
